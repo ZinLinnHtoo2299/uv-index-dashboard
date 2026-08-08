@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-08-04T09:20:10.031660",
+  "weight_rf": 0.15,
+  "weight_xgb": 0.85,
+  "feature_cols": [
+    "latitude",
+    "longitude",
+    "elevation_m",
+    "temperature_2m",
+    "relative_humidity_2m",
+    "dew_point_2m",
+    "pressure_msl",
+    "surface_pressure",
+    "cloud_cover",
+    "cloud_cover_low",
+    "cloud_cover_mid",
+    "cloud_cover_high",
+    "wind_speed_10m",
+    "wind_direction_10m",
+    "shortwave_radiation",
+    "direct_radiation",
+    "diffuse_radiation",
+    "direct_normal_irradiance",
+    "solar_zenith_angle",
+    "solar_elevation_angle",
+    "extraterrestrial_horizontal_radiation",
+    "clearness_index",
+    "temperature_dewpoint_spread",
+    "month",
+    "hour",
+    "dayofyear",
+    "is_day",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "dayofyear_sin",
+    "dayofyear_cos",
+    "wind_direction_sin",
+    "wind_direction_cos",
+    "year"
+  ],
+  "metrics": {
+    "random_forest": {
+      "MAE": 0.27796581223344324,
+      "MSE": 0.4542171030765207,
+      "RMSE": 0.6739563065040053,
+      "R2": 0.9449904699370829
+    },
+    "xgboost": {
+      "MAE": 0.262260776413233,
+      "MSE": 0.40425151303052004,
+      "RMSE": 0.63580776421063,
+      "R2": 0.9510417251829335
+    },
+    "hybrid": {
+      "MAE": 0.26163504617534705,
+      "MSE": 0.4035659048051913,
+      "RMSE": 0.6352683722689106,
+      "R2": 0.9511247581335361
+    }
+  }
+}

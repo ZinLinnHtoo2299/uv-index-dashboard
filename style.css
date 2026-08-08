@@ -1,0 +1,381 @@
+/* ==========================================================================
+   1. GLOBAL THEME DEFINITIONS & 3D VARIABLES
+   ========================================================================== */
+
+/* DARK MODE VARIABLES (DEFAULT) */
+:root {
+    --bg-main: #0b0f17;
+    --card-bg: linear-gradient(145deg, #1e293b, #0f172a);
+    --text-primary: #ffffff !important;
+    --text-secondary: #cbd5e1 !important;
+    --border-main: 2px solid #ffffff !important; /* Dark Mode: ထင်ရှားသော အဖြူရောင် Border */
+    --card-shadow: 8px 8px 20px rgba(0, 0, 0, 0.7), -4px -4px 12px rgba(255, 255, 255, 0.05);
+    --hover-shadow: 12px 12px 28px rgba(0, 0, 0, 0.9), -6px -6px 16px rgba(255, 255, 255, 0.08);
+    --chart-text: #ffffff !important;
+    --chart-grid: rgba(255, 255, 255, 0.15);
+}
+
+/* LIGHT MODE OVERRIDES (HIGH CONTRAST) */
+[data-theme="light"],
+.stApp[data-theme="light"],
+div[data-testid="stAppViewContainer"][data-theme="light"] {
+    --bg-main: #f1f5f9;
+    --card-bg: linear-gradient(145deg, #ffffff, #f8fafc);
+    --text-primary: #020617 !important;
+    --text-secondary: #1e293b !important;
+    --border-main: 2px solid #000000 !important; /* Light Mode: ထင်ရှားသော အနက်ရောင် Border */
+    --card-shadow: 6px 6px 16px rgba(0, 0, 0, 0.15), -6px -6px 16px rgba(255, 255, 255, 0.9);
+    --hover-shadow: 10px 10px 24px rgba(0, 0, 0, 0.22), -8px -8px 20px rgba(255, 255, 255, 1);
+    --chart-text: #020617 !important;
+    --chart-grid: rgba(0, 0, 0, 0.12);
+}
+
+
+/* ==========================================================================
+   2. STREAMLIT HEADER & DEPLOY BUTTON FIX
+   ========================================================================== */
+
+header[data-testid="stHeader"],
+.stAppHeader {
+    background-color: transparent !important;
+}
+
+[data-theme="light"] header[data-testid="stHeader"] *,
+[data-theme="light"] [data-testid="stToolbar"] *,
+[data-theme="light"] [data-testid="stHeader"] button,
+[data-theme="light"] [data-testid="stHeader"] a,
+[data-theme="light"] .stAppHeader * {
+    color: #020617 !important;
+    fill: #020617 !important;
+}
+
+[data-theme="dark"] header[data-testid="stHeader"] *,
+[data-theme="dark"] [data-testid="stHeader"] button,
+[data-theme="dark"] [data-testid="stHeader"] a,
+[data-theme="dark"] [data-testid="stToolbar"] *,
+[data-theme="dark"] .stAppHeader * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+
+/* ==========================================================================
+   3. GENERAL BACKGROUND & TEXT CONTROL
+   ========================================================================== */
+
+.stApp {
+    background-color: var(--bg-main) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="light"] h1, [data-theme="light"] h2, [data-theme="light"] h3, 
+[data-theme="light"] h4, [data-theme="light"] h5, [data-theme="light"] h6, 
+[data-theme="light"] p, [data-theme="light"] span, [data-theme="light"] label, 
+[data-theme="light"] li, [data-theme="light"] [data-testid="stMarkdownContainer"] * {
+    color: #020617 !important;
+    font-weight: 600;
+}
+
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, 
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6, 
+[data-theme="dark"] p, [data-theme="dark"] span, [data-theme="dark"] label, 
+[data-theme="dark"] li, [data-theme="dark"] [data-testid="stMarkdownContainer"] * {
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   4. ALL CONTAINER CARDS & CHARTS (SEPARATED STYLES)
+   ========================================================================== */
+
+/* --- 1. UV CARD (လုံးဝ သီးသန့် မူလအတိုင်း ထားရှိခြင်း) --- */
+.uv-card {
+    background: var(--card-bg) !important;
+    border: var(--border-main) !important;
+    border-radius: 18px !important;
+    padding: 28px 24px !important;
+    text-align: center !important;
+    box-shadow: var(--card-shadow) !important;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    position: relative;
+}
+
+.uv-card:hover {
+    transform: translateY(-5px) scale(1.005) !important;
+    box-shadow: var(--hover-shadow) !important;
+}
+
+
+/* --- 2. GUIDELINE BOX (သီးသန့် ရုပ်ကြွ မူလအတိုင်း) --- */
+.guideline-box {
+    background: var(--card-bg) !important;
+    border: var(--border-main) !important;
+    border-radius: 18px !important;
+    padding: 20px !important;
+    box-shadow: var(--card-shadow) !important;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    margin-top: 20px !important;
+    position: relative;
+}
+
+.guideline-box:hover {
+    transform: translateY(-5px) scale(1.005) !important;
+    box-shadow: var(--hover-shadow) !important;
+}
+
+
+/* --- 3. PLOTLY CHARTS ONLY (Hover မပါ၊ Scrollbar ပျောက်သီးသန့်) --- */
+div[data-testid="stPlotlyChart"] {
+    background: var(--card-bg) !important;
+    border: var(--border-main) !important;
+    border-radius: 18px !important;
+    padding: 15px 18px !important;
+    box-shadow: var(--card-shadow) !important;
+    position: relative;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+/* Chart ပေါ် ထောက်ပါက မကြွစေရန် */
+div[data-testid="stPlotlyChart"]:hover {
+    transform: none !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+/* Chart အတွင်း Scrollbar သီးသန့် ဖျောက်ခြင်း */
+div[data-testid="stPlotlyChart"],
+div[data-testid="stPlotlyChart"] * {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+div[data-testid="stPlotlyChart"] ::-webkit-scrollbar {
+    display: none !important;
+    width: 0px !important;
+    height: 0px !important;
+}
+
+/* ==========================================================================
+   5. 3D VIBRANT UV INDEX VALUES
+   ========================================================================== */
+
+.uv-value {
+    font-size: 80px !important;
+    font-weight: 900 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    letter-spacing: -2px;
+    display: inline-block;
+}
+
+.uv-low {
+    color: #10b981 !important;
+    text-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.uv-moderate {
+    color: #f59e0b !important;
+    text-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.uv-high {
+    color: #f97316 !important;
+    text-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+}
+
+.uv-very-high {
+    color: #ef4444 !important;
+    text-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+.uv-extreme {
+    color: #a855f7 !important;
+    text-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+}
+
+
+/* ==========================================================================
+   6. PLOTLY CHARTS INTERNAL TEXT & GRID ADAPTATION
+   ========================================================================== */
+
+.js-plotly-plot .plotly text,
+.js-plotly-plot .plotly .gtitle,
+.js-plotly-plot .plotly .xtitle,
+.js-plotly-plot .plotly .ytitle,
+.js-plotly-plot .plotly .xtick text,
+.js-plotly-plot .plotly .ytick text,
+.js-plotly-plot .plotly .annotation-text {
+    fill: var(--chart-text) !important;
+    color: var(--chart-text) !important;
+    font-weight: 600 !important;
+}
+
+.js-plotly-plot .plotly .xgrid,
+.js-plotly-plot .plotly .ygrid {
+    stroke: var(--chart-grid) !important;
+}
+
+.js-plotly-plot .plotly .bar path {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), filter 0.25s ease !important;
+    transform-origin: bottom center;
+    cursor: pointer;
+}
+
+.js-plotly-plot .plotly .bar path:hover {
+    transform: scaleY(1.08) translateY(-6px);
+    filter: drop-shadow(0px 8px 12px rgba(0, 0, 0, 0.35)) brightness(1.2);
+}
+
+
+/* ==========================================================================
+   7. SIDEBAR STYLING
+   ========================================================================== */
+
+[data-testid="stSidebar"] {
+    background: var(--card-bg) !important;
+    border-right: var(--border-main) !important;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15) !important;
+}
+
+[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+    background-color: var(--bg-main) !important;
+    border: var(--border-main) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+}
+
+/* ==========================================================================
+   8. CIRCULAR GAUGE & SPECTRUM BAR UI (FIGURE 1 DESIGN)
+   ========================================================================== */
+
+.uv-gauge-card {
+    background: var(--card-bg) !important;
+    border: var(--border-main) !important;    border-radius: 18px !important;
+    padding: 24px 20px !important;
+    text-align: center !important;
+    box-shadow: var(--card-shadow) !important;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.gauge-header {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-secondary) !important;
+    margin-bottom: 20px;
+}
+
+/* Circular Gauge Container */
+.gauge-circle-outer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.gauge-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.5s ease;
+}
+
+.gauge-inner {
+    width: 102px;
+    height: 102px;
+    background-color: #0b0f17;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gauge-number {
+    font-size: 42px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.gauge-status {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* Horizontal Spectrum Bar */
+.spectrum-bar-wrapper {
+    padding: 0 10px;
+    margin-bottom: 16px;
+}
+
+.spectrum-bar {
+    height: 10px;
+    width: 100%;
+    border-radius: 8px;
+    background: linear-gradient(to right, #10b981 0%, #f59e0b 35%, #f97316 55%, #ef4444 80%, #a855f7 100%);
+    position: relative;
+}
+
+.spectrum-dot {
+    width: 18px;
+    height: 18px;
+    background: #0b0f17;
+    border: 3px solid #10b981;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: left 0.4s ease;
+    box-shadow: 0 0 6px rgba(0,0,0,0.5);
+}
+
+/* Legend Categories */
+.spectrum-legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 5px;
+    margin-bottom: 20px;
+}
+
+.legend-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.legend-item.active {
+    opacity: 1;
+}
+
+.dot-icon {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-bottom: 4px;
+}
+
+.legend-range {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary) !important;
+}
+
+.legend-text {
+    font-size: 11px;
+    color: var(--text-secondary) !important;
+}
+
+/* Footer Protection Time */
+.protection-footer {
+    font-size: 14px;
+    color: var(--text-secondary) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 14px;
+    margin-top: 10px;
+}
